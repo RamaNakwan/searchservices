@@ -1,0 +1,98 @@
+{
+    "sourceFile": "database/factories/ProductFactory.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 20,
+            "patches": [
+                {
+                    "date": 1766684270547,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766684283750,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,8 +16,8 @@\n      */\n     public function definition(): array\n     {\n         return [\n-            //\\App\\Models\\Product::factory()->count(50)->create();\n+        Product::factory()->count(50)->create();\n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684292562,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,8 +16,8 @@\n      */\n     public function definition(): array\n     {\n         return [\n-        Product::factory()->count(50)->create();\n+            //\\App\\Models\\Product::factory()->count(50)->create();\n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684303311,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,8 +16,9 @@\n      */\n     public function definition(): array\n     {\n         return [\n-            //\\App\\Models\\Product::factory()->count(50)->create();\n+            //\n+            \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684344727,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n <?php\n \n namespace Database\\Factories;\n-\n+use \n use Illuminate\\Database\\Eloquent\\Factories\\Factory;\n \n /**\n  * @extends \\Illuminate\\Database\\Eloquent\\Factories\\Factory<\\App\\Models\\Product>\n"
+                },
+                {
+                    "date": 1766684351916,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n <?php\n \n namespace Database\\Factories;\n-use \n+use App\\Models\\pr;\n use Illuminate\\Database\\Eloquent\\Factories\\Factory;\n \n /**\n  * @extends \\Illuminate\\Database\\Eloquent\\Factories\\Factory<\\App\\Models\\Product>\n"
+                },
+                {
+                    "date": 1766684362187,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n <?php\n \n namespace Database\\Factories;\n-use App\\Models\\pr;\n+use App\\Models\\product;\n use Illuminate\\Database\\Eloquent\\Factories\\Factory;\n \n /**\n  * @extends \\Illuminate\\Database\\Eloquent\\Factories\\Factory<\\App\\Models\\Product>\n@@ -17,8 +17,9 @@\n     public function definition(): array\n     {\n         return [\n             //\n+    \\Product::factory()->count(50)->create();\n             \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684368280,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,10 +16,9 @@\n      */\n     public function definition(): array\n     {\n         return [\n-            //\n-    \\Product::factory()->count(50)->create();\n+    Product::factory()->count(50)->create();\n             \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684374154,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,10 @@\n      */\n     public function definition(): array\n     {\n         return [\n-    Product::factory()->count(50)->create();\n+            'name' => $this->faker->word,\n             \n+            \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684379879,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,9 +17,9 @@\n     public function definition(): array\n     {\n         return [\n             'name' => $this->faker->word,\n+            'price'=> $this->faker->randomFloat(2,0,0),\n             \n-            \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684392986,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,8 +18,9 @@\n     {\n         return [\n             'name' => $this->faker->word,\n             'price'=> $this->faker->randomFloat(2,0,0),\n+            ''=> $this->faker->randomFloat(2,0,0),\n             \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684402894,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,9 +18,9 @@\n     {\n         return [\n             'name' => $this->faker->word,\n             'price'=> $this->faker->randomFloat(2,0,0),\n-            ''=> $this->faker->randomFloat(2,0,0),\n+            'description' => $this->faker->sentence,\n             \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684414842,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,8 +19,9 @@\n         return [\n             'name' => $this->faker->word,\n             'price'=> $this->faker->randomFloat(2,0,0),\n             'description' => $this->faker->sentence,\n+            'is_active' => $this->faker->boolean,\n             \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684421497,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -21,7 +21,8 @@\n             'price'=> $this->faker->randomFloat(2,0,0),\n             'description' => $this->faker->sentence,\n             'is_active' => $this->faker->boolean,\n             \n+            \n         ];\n     }\n }\n"
+                },
+                {
+                    "date": 1766684475887,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,32 @@\n+<?php\n+\n+namespace Database\\Factories;\n+use App\\Models\\product;\n+use Illuminate\\Database\\Eloquent\\Factories\\Factory;\n+\n+/**\n+ * @extends \\Illuminate\\Database\\Eloquent\\Factories\\Factory<\\App\\Models\\Product>\n+ */\n+class ProductFactory extends Factory\n+{\n+    /**\n+     * Define the model's default state.\n+     *\n+     * @return array<string, mixed>\n+     */\n+    public function definition(): array\n+    {\n+        return [\n+            'name' => $this->faker->word,\n+            'price'=> $this->faker->randomFloat(2,0,0),\n+            'description' => $this->faker->sentence,\n+            'is_active' => $this->faker->boolean,\n+\n+            name' => $this->faker->word(),\n+        'description' => $this->faker->sentence(),\n+        'price' => $this->faker->randomFloat(2, 10, 1000), // سعر بين 10 و 1000\n+        'status' => $this->faker->randomElement(['active', 'inactive']),\n+        'created_at' => $this->faker->dateTimeBetween('-1 month', 'now'),\n+        ];\n+    }\n+}\n"
+                },
+                {
+                    "date": 1766684486953,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -21,40 +21,12 @@\n             'price'=> $this->faker->randomFloat(2,0,0),\n             'description' => $this->faker->sentence,\n             'is_active' => $this->faker->boolean,\n \n-            name' => $this->faker->word(),\n+           '' name' => $this->faker->word(),\n         'description' => $this->faker->sentence(),\n         'price' => $this->faker->randomFloat(2, 10, 1000), // سعر بين 10 و 1000\n         'status' => $this->faker->randomElement(['active', 'inactive']),\n         'created_at' => $this->faker->dateTimeBetween('-1 month', 'now'),\n         ];\n     }\n }\n-<?php\n-\n-namespace Database\\Factories;\n-use App\\Models\\product;\n-use Illuminate\\Database\\Eloquent\\Factories\\Factory;\n-\n-/**\n- * @extends \\Illuminate\\Database\\Eloquent\\Factories\\Factory<\\App\\Models\\Product>\n- */\n-class ProductFactory extends Factory\n-{\n-    /**\n-     * Define the model's default state.\n-     *\n-     * @return array<string, mixed>\n-     */\n-    public function definition(): array\n-    {\n-        return [\n-            'name' => $this->faker->word,\n-            'price'=> $this->faker->randomFloat(2,0,0),\n-            'description' => $this->faker->sentence,\n-            'is_active' => $this->faker->boolean,\n-            \n-            \n-        ];\n-    }\n-}\n"
+                },
+                {
+                    "date": 1766684493905,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -21,9 +21,9 @@\n             'price'=> $this->faker->randomFloat(2,0,0),\n             'description' => $this->faker->sentence,\n             'is_active' => $this->faker->boolean,\n \n-           '' name' => $this->faker->word(),\n+           'name' => $this->faker->word(),\n         'description' => $this->faker->sentence(),\n         'price' => $this->faker->randomFloat(2, 10, 1000), // سعر بين 10 و 1000\n         'status' => $this->faker->randomElement(['active', 'inactive']),\n         'created_at' => $this->faker->dateTimeBetween('-1 month', 'now'),\n"
+                },
+                {
+                    "date": 1766684522523,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,9 @@\n             'name' => $this->faker->word,\n             'price'=> $this->faker->randomFloat(2,0,0),\n             'description' => $this->faker->sentence,\n             'is_active' => $this->faker->boolean,\n-\n+            \n            'name' => $this->faker->word(),\n         'description' => $this->faker->sentence(),\n         'price' => $this->faker->randomFloat(2, 10, 1000), // سعر بين 10 و 1000\n         'status' => $this->faker->randomElement(['active', 'inactive']),\n"
+                },
+                {
+                    "date": 1766684530030,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,9 @@\n             'name' => $this->faker->word,\n             'price'=> $this->faker->randomFloat(2,0,0),\n             'description' => $this->faker->sentence,\n             'is_active' => $this->faker->boolean,\n-            \n+            ''=> $this->faker->boolean, \n            'name' => $this->faker->word(),\n         'description' => $this->faker->sentence(),\n         'price' => $this->faker->randomFloat(2, 10, 1000), // سعر بين 10 و 1000\n         'status' => $this->faker->randomElement(['active', 'inactive']),\n"
+                },
+                {
+                    "date": 1766684542136,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,13 +16,12 @@\n      */\n     public function definition(): array\n     {\n         return [\n-            'name' => $this->faker->word,\n             'price'=> $this->faker->randomFloat(2,0,0),\n             'description' => $this->faker->sentence,\n             'is_active' => $this->faker->boolean,\n-            ''=> $this->faker->boolean, \n+            \n            'name' => $this->faker->word(),\n         'description' => $this->faker->sentence(),\n         'price' => $this->faker->randomFloat(2, 10, 1000), // سعر بين 10 و 1000\n         'status' => $this->faker->randomElement(['active', 'inactive']),\n"
+                },
+                {
+                    "date": 1766684562912,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,15 +16,13 @@\n      */\n     public function definition(): array\n     {\n         return [\n-            'price'=> $this->faker->randomFloat(2,0,0),\n-            'description' => $this->faker->sentence,\n-            'is_active' => $this->faker->boolean,\n+      \n             \n            'name' => $this->faker->word(),\n         'description' => $this->faker->sentence(),\n-        'price' => $this->faker->randomFloat(2, 10, 1000), // سعر بين 10 و 1000\n+        'price' => $this->faker->randomFloat(2, 10, 1000), // سعر  10 و 1000\n         'status' => $this->faker->randomElement(['active', 'inactive']),\n         'created_at' => $this->faker->dateTimeBetween('-1 month', 'now'),\n         ];\n     }\n"
+                }
+            ],
+            "date": 1766684270547,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace Database\\Factories;\n\nuse Illuminate\\Database\\Eloquent\\Factories\\Factory;\n\n/**\n * @extends \\Illuminate\\Database\\Eloquent\\Factories\\Factory<\\App\\Models\\Product>\n */\nclass ProductFactory extends Factory\n{\n    /**\n     * Define the model's default state.\n     *\n     * @return array<string, mixed>\n     */\n    public function definition(): array\n    {\n        return [\n            //\\App\\Models\\Product::factory()->count(50)->create();\n        ];\n    }\n}\n"
+        }
+    ]
+}

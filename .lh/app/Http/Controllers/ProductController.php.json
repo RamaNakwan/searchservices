@@ -1,0 +1,194 @@
+{
+    "sourceFile": "app/Http/Controllers/ProductController.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 44,
+            "patches": [
+                {
+                    "date": 1766683989573,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766683997792,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,6 +6,16 @@\n \n class ProductController extends Controller\n {\n     //\n+    public function index(Request $request, \\App\\Services\\SearchService $searchService)\n+{\n+    // نمرر الـ Query الأولي مع البيانات القادمة من المستخدم\n+    $query = \\App\\Models\\Product::query();\n     \n+    // الخدمة تطبق الشروط وترجع Query جاهز\n+    $productsQuery = $searchService->apply($query, $request->all());\n+\n+    // تنفيذ Pagination وإرجاع النتائج\n+    return response()->json($productsQuery->paginate(10));\n }\n+}\n"
+                },
+                {
+                    "date": 1766684005871,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,14 +8,11 @@\n {\n     //\n     public function index(Request $request, \\App\\Services\\SearchService $searchService)\n {\n-    // نمرر الـ Query الأولي مع البيانات القادمة من المستخدم\n     $query = \\App\\Models\\Product::query();\n     \n-    // الخدمة تطبق الشروط وترجع Query جاهز\n     $productsQuery = $searchService->apply($query, $request->all());\n \n-    // تنفيذ Pagination وإرجاع النتائج\n     return response()->json($productsQuery->paginate(10));\n }\n }\n"
+                },
+                {
+                    "date": 1766684011926,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n <?php\n \n namespace App\\Http\\Controllers;\n-\n+use\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684017473,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n <?php\n \n namespace App\\Http\\Controllers;\n-use\n+use App\\Http\\Controllers\\Controller;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684029298,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,9 @@\n <?php\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n+use \n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684037536,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n <?php\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n-use \n+use App\\\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684043110,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n <?php\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n-use App\\\n+use App\\Services\\SearchService;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684054312,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,9 +7,9 @@\n \n class ProductController extends Controller\n {\n     //\n-    public function index(Request $request, \\App\\Services\\SearchService $searchService)\n+    public function index(Request $request, SearchService $searchService)\n {\n     $query = \\App\\Models\\Product::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n"
+                },
+                {
+                    "date": 1766684067335,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,8 +2,9 @@\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n+\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684075147,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n-\n+use A\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684083660,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n-use A\n+use App\\Models\\product\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684092417,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n-use App\\Models\\product\n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766684746416,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,20 @@\n+<?php\n+\n+namespace App\\Http\\Controllers;\n+use App\\Http\\Controllers\\Controller;\n+use App\\Services\\SearchService;\n+use App\\Models\\Product;\n+use Illuminate\\Http\\Request;\n+\n+class ProductController extends Controller\n+{\n+    //\n+    public function index(Request $request, SearchService $searchService)\n+{\n+$query = \\App\\Models\\Product::query();\n+    \n+    $productsQuery = $searchService->apply($query, $request->all());\n+\n+    return response()->json($productsQuery->paginate(10));\n+}\n+}\n"
+                },
+                {
+                    "date": 1766685040944,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,31 +10,11 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-$query = \\App\\Models\\Product::query();\n+    $query = \\App\\Mod::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n }\n }\n-<?php\n-\n-namespace App\\Http\\Controllers;\n-use App\\Http\\Controllers\\Controller;\n-use App\\Services\\SearchService;\n-use App\\Models\\Product;\n-use Illuminate\\Http\\Request;\n-\n-class ProductController extends Controller\n-{\n-    //\n-    public function index(Request $request, SearchService $searchService)\n-{\n-    $query = \\App\\Models\\Product::query();\n-    \n-    $productsQuery = $searchService->apply($query, $request->all());\n-\n-    return response()->json($productsQuery->paginate(10));\n-}\n-}\n"
+                },
+                {
+                    "date": 1766685049058,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = \\App\\Mod::query();\n+    $query = ;\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685067408,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = ;\n+    $query = pr::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685073138,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,16 +3,17 @@\n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n use App\\Models\\Product;\n+use App\\Models\\product as ModelsProduct;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = pr::query();\n+    $query = ModelsProduct::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685079764,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = ModelsProduct::query();\n+    $query = prod::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685086087,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,16 +4,17 @@\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n use App\\Models\\Product;\n use App\\Models\\product as ModelsProduct;\n+use App\\Models\\product as AppModelsProduct;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = prod::query();\n+    $query = ::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685104789,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,18 +3,17 @@\n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n use App\\Models\\Product;\n-use App\\Models\\product as ModelsProduct;\n use App\\Models\\product as AppModelsProduct;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = ::query();\n+    $query = Product::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685113666,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,10 +2,9 @@\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n-use App\\Models\\Product;\n-use App\\Models\\product as AppModelsProduct;\n+use App\\Models\\pro;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766685136145,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,17 +2,17 @@\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n-use App\\Models\\pro;\n+use App\\Models\\product;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = Product::query();\n+    $query = pro::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685146042,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,16 +3,17 @@\n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n use App\\Models\\product;\n+use App\\Models\\product as ModelsProduct;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = pro::query();\n+    $query = ModelsProduct::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685152267,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = ModelsProduct::query();\n+    $query = App\\ModelsProduct::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685164634,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,18 +2,19 @@\n \n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n-use App\\Models\\product;\n+use App\\Models\\Product;\n use App\\Models\\product as ModelsProduct;\n+use App\\Models\\product as AppModelsProduct;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = App\\ModelsProduct::query();\n+    $query = AppModelsProduct::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685173471,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,18 +3,16 @@\n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n use App\\Models\\Product;\n-use App\\Models\\product as ModelsProduct;\n-use App\\Models\\product as AppModelsProduct;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = AppModelsProduct::query();\n+    $query = \\App\\Mod::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685180342,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = \\App\\Mod::query();\n+    $query = \\App\\Models\\Product::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685283304,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = \\App\\Models\\Product::query();\n+    $query = Product::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685323283,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = Product::query();\n+    $query = AProduct::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685332953,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = AProduct::query();\n+    $query = App\\HttProduct::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685346660,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = App\\HttProduct::query();\n+    $query = App\\Http\\Productco::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685362066,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     //\n     public function index(Request $request, SearchService $searchService)\n {\n-    $query = App\\Http\\Productco::query();\n+    $query = Product::query();\n     \n     $productsQuery = $searchService->apply($query, $request->all());\n \n     return response()->json($productsQuery->paginate(10));\n"
+                },
+                {
+                    "date": 1766685407052,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,13 +8,6 @@\n \n class ProductController extends Controller\n {\n     //\n-    public function index(Request $request, SearchService $searchService)\n-{\n-    $query = Product::query();\n-    \n-    $productsQuery = $searchService->apply($query, $request->all());\n-\n-    return response()->json($productsQuery->paginate(10));\n+  \n }\n-}\n"
+                },
+                {
+                    "date": 1766685415924,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,7 +7,15 @@\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n-    //\n-  \n+public function index(Request $request, \\App\\Services\\SearchService $searchService)\n+{\n+    // نمرر الـ Query الأولي مع البيانات القادمة من المستخدم\n+    $query = \\App\\Models\\Product::query();\n+    \n+    // الخدمة تطبق الشروط وترجع Query جاهز\n+    $productsQuery = $searchService->apply($query, $request->all());\n+\n+    // تنفيذ Pagination وإرجاع النتائج\n+    return response()->json($productsQuery->paginate(10));\n }\n"
+                },
+                {
+                    "date": 1766685442983,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,5 +17,7 @@\n     $productsQuery = $searchService->apply($query, $request->all());\n \n     // تنفيذ Pagination وإرجاع النتائج\n     return response()->json($productsQuery->paginate(10));\n+\n }\n+}\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766685626859,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n public function index(Request $request, \\App\\Services\\SearchService $searchService)\n {\n     // نمرر الـ Query الأولي مع البيانات القادمة من المستخدم\n-    $query = \\App\\Models\\Product::query();\n+    $query = Product::query();\n     \n     // الخدمة تطبق الشروط وترجع Query جاهز\n     $productsQuery = $searchService->apply($query, $request->all());\n \n"
+                },
+                {
+                    "date": 1766685648365,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,17 +7,6 @@\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n-public function index(Request $request, \\App\\Services\\SearchService $searchService)\n-{\n-    // نمرر الـ Query الأولي مع البيانات القادمة من المستخدم\n-    $query = Product::query();\n-    \n-    // الخدمة تطبق الشروط وترجع Query جاهز\n-    $productsQuery = $searchService->apply($query, $request->all());\n \n-    // تنفيذ Pagination وإرجاع النتائج\n-    return response()->json($productsQuery->paginate(10));\n-\n-}\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766685663788,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,5 +8,32 @@\n \n class ProductController extends Controller\n {\n \n+namespace App\\Http\\Controllers;\n+\n+use Illuminate\\Http\\Request;\n+use App\\Models\\Product;\n+use App\\Services\\SearchService;\n+\n+class ProductController extends Controller\n+{\n+    protected $searchService;\n+\n+    public function __construct(SearchService $searchService)\n+    {\n+        $this->searchService = $searchService;\n+    }\n+\n+    public function index(Request $request)\n+    {\n+        // 1. نبدأ بـ Query أساسي\n+        $query = Product::query();\n+\n+        // 2. نمرر الـ Query للخدمة لتطبيق الفلاتر والـ Scopes\n+        $filteredQuery = $this->searchService->apply($query, $request->all());\n+\n+        // 3. الترجيع مع Pagination (القيمة 10 يمكن جعلها ديناميكية أيضاً)\n+        return response()->json($filteredQuery->paginate($request->get('per_page', 10)));\n+    }\n+}\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766685673415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,11 +8,9 @@\n \n class ProductController extends Controller\n {\n \n-namespace App\\Http\\Controllers;\n \n-use Illuminate\\Http\\Request;\n use App\\Models\\Product;\n use App\\Services\\SearchService;\n \n class ProductController extends Controller\n"
+                },
+                {
+                    "date": 1766685679858,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,12 +9,9 @@\n class ProductController extends Controller\n {\n \n \n-use App\\Models\\Product;\n-use App\\Services\\SearchService;\n \n-class ProductController extends Controller\n {\n     protected $searchService;\n \n     public function __construct(SearchService $searchService)\n"
+                },
+                {
+                    "date": 1766685685587,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,8 @@\n {\n \n \n \n-{\n     protected $searchService;\n \n     public function __construct(SearchService $searchService)\n     {\n@@ -30,5 +29,4 @@\n         // 3. الترجيع مع Pagination (القيمة 10 يمكن جعلها ديناميكية أيضاً)\n         return response()->json($filteredQuery->paginate($request->get('per_page', 10)));\n     }\n }\n-}\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766685694235,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,9 @@\n \n     public function index(Request $request)\n     {\n         // 1. نبدأ بـ Query أساسي\n-        $query = Product::query();\n+        $query = pro::query();\n \n         // 2. نمرر الـ Query للخدمة لتطبيق الفلاتر والـ Scopes\n         $filteredQuery = $this->searchService->apply($query, $request->all());\n \n"
+                },
+                {
+                    "date": 1766685700923,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,9 @@\n \n     public function index(Request $request)\n     {\n         // 1. نبدأ بـ Query أساسي\n-        $query = pro::query();\n+        $query = produc::query();\n \n         // 2. نمرر الـ Query للخدمة لتطبيق الفلاتر والـ Scopes\n         $filteredQuery = $this->searchService->apply($query, $request->all());\n \n"
+                },
+                {
+                    "date": 1766685710407,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,8 +3,9 @@\n namespace App\\Http\\Controllers;\n use App\\Http\\Controllers\\Controller;\n use App\\Services\\SearchService;\n use App\\Models\\Product;\n+use App\\Models\\product as ModelsProduct;\n use Illuminate\\Http\\Request;\n \n class ProductController extends Controller\n {\n@@ -20,9 +21,9 @@\n \n     public function index(Request $request)\n     {\n         // 1. نبدأ بـ Query أساسي\n-        $query = produc::query();\n+        $query = Product::query();\n \n         // 2. نمرر الـ Query للخدمة لتطبيق الفلاتر والـ Scopes\n         $filteredQuery = $this->searchService->apply($query, $request->all());\n \n"
+                }
+            ],
+            "date": 1766683989573,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace App\\Http\\Controllers;\n\nuse Illuminate\\Http\\Request;\n\nclass ProductController extends Controller\n{\n    //\n    \n}\n"
+        }
+    ]
+}

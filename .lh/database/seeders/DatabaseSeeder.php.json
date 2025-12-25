@@ -1,0 +1,50 @@
+{
+    "sourceFile": "database/seeders/DatabaseSeeder.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 8,
+            "patches": [
+                {
+                    "date": 1766684881115,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766684889610,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,13 +15,12 @@\n      */\n     public function run(): void\n     {\n         // User::factory(10)->create();\n-public function run(): void\n {\n     \\App\\Models\\Product::factory(50)->create();\n     \\App\\Models\\Order::factory(20)->create(); // إذا جهزت فاكتوري للطلبات أيضاً\n-}\n+\n         User::factory()->create([\n             'name' => 'Test User',\n             'email' => 'test@example.com',\n         ]);\n"
+                },
+                {
+                    "date": 1766684897904,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,11 +15,10 @@\n      */\n     public function run(): void\n     {\n         // User::factory(10)->create();\n-{\n     \\App\\Models\\Product::factory(50)->create();\n-    \\App\\Models\\Order::factory(20)->create(); // إذا جهزت فاكتوري للطلبات أيضاً\n+    \\App\\Models\\Order::factory(20)->create(); // إذا جه\n \n         User::factory()->create([\n             'name' => 'Test User',\n             'email' => 'test@example.com',\n"
+                },
+                {
+                    "date": 1766685217111,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,9 +4,9 @@\n \n use App\\Models\\User;\n use Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents;\n use Illuminate\\Database\\Seeder;\n-\n+use \n class DatabaseSeeder extends Seeder\n {\n     use WithoutModelEvents;\n \n@@ -16,9 +16,9 @@\n     public function run(): void\n     {\n         // User::factory(10)->create();\n     \\App\\Models\\Product::factory(50)->create();\n-    \\App\\Models\\Order::factory(20)->create(); // إذا جه\n+    \\App\\Models\\Order::factory(20)->create(); \n \n         User::factory()->create([\n             'name' => 'Test User',\n             'email' => 'test@example.com',\n"
+                },
+                {
+                    "date": 1766685224312,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,8 +4,9 @@\n \n use App\\Models\\User;\n use Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents;\n use Illuminate\\Database\\Seeder;\n+use Illuminate\\Support\\Facades\\Hash;\n use \n class DatabaseSeeder extends Seeder\n {\n     use WithoutModelEvents;\n"
+                },
+                {
+                    "date": 1766685234982,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,9 @@\n use App\\Models\\User;\n use Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents;\n use Illuminate\\Database\\Seeder;\n use Illuminate\\Support\\Facades\\Hash;\n-use \n+use App\\Models\\product\n class DatabaseSeeder extends Seeder\n {\n     use WithoutModelEvents;\n \n"
+                },
+                {
+                    "date": 1766685247762,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,9 @@\n use App\\Models\\User;\n use Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents;\n use Illuminate\\Database\\Seeder;\n use Illuminate\\Support\\Facades\\Hash;\n-use App\\Models\\product\n+use App\\Models\\product;\n class DatabaseSeeder extends Seeder\n {\n     use WithoutModelEvents;\n \n@@ -16,9 +16,9 @@\n      */\n     public function run(): void\n     {\n         // User::factory(10)->create();\n-    \\App\\Models\\Product::factory(50)->create();\n+    \\Product::factory(50)->create();\n     \\App\\Models\\Order::factory(20)->create(); \n \n         User::factory()->create([\n             'name' => 'Test User',\n"
+                },
+                {
+                    "date": 1766685256225,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,9 @@\n      */\n     public function run(): void\n     {\n         // User::factory(10)->create();\n-    \\Product::factory(50)->create();\n+        ::factory(50)->create();\n     \\App\\Models\\Order::factory(20)->create(); \n \n         User::factory()->create([\n             'name' => 'Test User',\n"
+                },
+                {
+                    "date": 1766685267838,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,9 @@\n      */\n     public function run(): void\n     {\n         // User::factory(10)->create();\n-        ::factory(50)->create();\n+        \\App\\Models\\Product::factory(50)->create();\n     \\App\\Models\\Order::factory(20)->create(); \n \n         User::factory()->create([\n             'name' => 'Test User',\n"
+                }
+            ],
+            "date": 1766684881115,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace Database\\Seeders;\n\nuse App\\Models\\User;\nuse Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents;\nuse Illuminate\\Database\\Seeder;\n\nclass DatabaseSeeder extends Seeder\n{\n    use WithoutModelEvents;\n\n    /**\n     * Seed the application's database.\n     */\n    public function run(): void\n    {\n        // User::factory(10)->create();\npublic function run(): void\n{\n    \\App\\Models\\Product::factory(50)->create();\n    \\App\\Models\\Order::factory(20)->create(); // إذا جهزت فاكتوري للطلبات أيضاً\n}\n        User::factory()->create([\n            'name' => 'Test User',\n            'email' => 'test@example.com',\n        ]);\n    }\n}\n"
+        }
+    ]
+}

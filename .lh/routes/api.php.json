@@ -1,0 +1,74 @@
+{
+    "sourceFile": "routes/api.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 14,
+            "patches": [
+                {
+                    "date": 1766686050676,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766686058846,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,4 +5,13 @@\n \n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n // })->middleware('auth:sanctum');\n+use App\\Http\\Controllers\\ProductController;\n+use App\\Http\\Controllers\\OrderController;\n+use Illuminate\\Support\\Facades\\Route;\n+\n+// رابط المنتجات مع البحث والفلترة\n+Route::get('/products', [ProductController::class, 'index']);\n+\n+// رابط الطلبات (سيعمل بنفس الطريقة بمجرد تجهيز الـ Controller الخاص به)\n+Route::get('/orders', [OrderController::class, 'index']);\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766686071192,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,11 +7,9 @@\n //     return $request->user();\n // })->middleware('auth:sanctum');\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n-use Illuminate\\Support\\Facades\\Route;\n \n-// رابط المنتجات مع البحث والفلترة\n Route::get('/products', [ProductController::class, 'index']);\n \n // رابط الطلبات (سيعمل بنفس الطريقة بمجرد تجهيز الـ Controller الخاص به)\n Route::get('/orders', [OrderController::class, 'index']);\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766686079299,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,11 +5,8 @@\n \n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n // })->middleware('auth:sanctum');\n-use App\\Http\\Controllers\\ProductController;\n-use App\\Http\\Controllers\\OrderController;\n \n Route::get('/products', [ProductController::class, 'index']);\n \n-// رابط الطلبات (سيعمل بنفس الطريقة بمجرد تجهيز الـ Controller الخاص به)\n Route::get('/orders', [OrderController::class, 'index']);\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766686546311,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,14 @@\n <?php\n \n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n+use App\\Http\\Controllers\\ProductController;\n+use App\\Http\\Controllers\\OrderController;\n+use App\\Http\\Controllers\\ProductController;\n+use Illuminate\\Support\\Facades\\Route;\n \n+Route::get('/products', [ProductController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n // })->middleware('auth:sanctum');\n \n"
+                },
+                {
+                    "date": 1766686552060,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,8 @@\n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n-use App\\Http\\Controllers\\ProductController;\n use Illuminate\\Support\\Facades\\Route;\n \n Route::get('/products', [ProductController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n"
+                },
+                {
+                    "date": 1766686561555,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,14 +3,12 @@\n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n-use Illuminate\\Support\\Facades\\Route;\n \n Route::get('/products', [ProductController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n // })->middleware('auth:sanctum');\n \n-Route::get('/products', [ProductController::class, 'index']);\n \n Route::get('/orders', [OrderController::class, 'index']);\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766686569540,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,10 +5,10 @@\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n \n Route::get('/products', [ProductController::class, 'index']);\n+Route::get('/orders', [OrderController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n // })->middleware('auth:sanctum');\n \n \n\\ No newline at end of file\n-Route::get('/orders', [OrderController::class, 'index']);\n"
+                },
+                {
+                    "date": 1766687707535,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,11 +3,12 @@\n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n-\n+Route::get('/products', [App\\Http\\Controllers\\ProductController::class, 'index']);\n Route::get('/products', [ProductController::class, 'index']);\n Route::get('/orders', [OrderController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n // })->middleware('auth:sanctum');\n \n+\n"
+                },
+                {
+                    "date": 1766688193331,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n-Route::get('/products', [App\\Http\\Controllers\\ProductController::class, 'index']);\n+Route::get('/products', [por::class, 'index']);\n Route::get('/products', [ProductController::class, 'index']);\n Route::get('/orders', [OrderController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n"
+                },
+                {
+                    "date": 1766688200345,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n-Route::get('/products', [por::class, 'index']);\n+Route::get('/products', [pord::class, 'index']);\n Route::get('/products', [ProductController::class, 'index']);\n Route::get('/orders', [OrderController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n"
+                },
+                {
+                    "date": 1766688212149,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n <?php\n \n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n-use App\\Http\\Controllers\\ProductController;\n+use App\\Http\\Controllers\\pro;\n use App\\Http\\Controllers\\OrderController;\n Route::get('/products', [pord::class, 'index']);\n Route::get('/products', [ProductController::class, 'index']);\n Route::get('/orders', [OrderController::class, 'index']);\n"
+                },
+                {
+                    "date": 1766688217479,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n <?php\n \n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n-use App\\Http\\Controllers\\pro;\n+use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n Route::get('/products', [pord::class, 'index']);\n Route::get('/products', [ProductController::class, 'index']);\n Route::get('/orders', [OrderController::class, 'index']);\n"
+                },
+                {
+                    "date": 1766688223582,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n-Route::get('/products', [pord::class, 'index']);\n+Route::get('/products', [pro::class, 'index']);\n Route::get('/products', [ProductController::class, 'index']);\n Route::get('/orders', [OrderController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n"
+                },
+                {
+                    "date": 1766688231079,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,10 +3,10 @@\n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n use App\\Http\\Controllers\\ProductController;\n use App\\Http\\Controllers\\OrderController;\n+Route::get('/products', [ProductController::class, 'index']);\n Route::get('/products', [pro::class, 'index']);\n-Route::get('/products', [ProductController::class, 'index']);\n Route::get('/orders', [OrderController::class, 'index']);\n // Route::get('/user', function (Request $request) {\n //     return $request->user();\n // })->middleware('auth:sanctum');\n"
+                }
+            ],
+            "date": 1766686050676,
+            "name": "Commit-0",
+            "content": "<?php\n\nuse Illuminate\\Http\\Request;\nuse Illuminate\\Support\\Facades\\Route;\n\n// Route::get('/user', function (Request $request) {\n//     return $request->user();\n// })->middleware('auth:sanctum');\n"
+        }
+    ]
+}

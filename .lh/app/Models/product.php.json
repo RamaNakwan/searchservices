@@ -1,0 +1,54 @@
+{
+    "sourceFile": "app/Models/product.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 9,
+            "patches": [
+                {
+                    "date": 1766684992717,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766685004049,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,10 +5,9 @@\n use Illuminate\\Database\\Eloquent\\Model;\n \n class product extends Model\n {\n-class Product extends Model\n-{\n+\n     // Scope للبحث النصي\n     public function scopeSearchKeyword($query, $keyword)\n     {\n         return $query->where(function ($q) use ($keyword) {\n@@ -28,5 +27,5 @@\n     public function scopeByStatus($query, $status)\n     {\n         return $query->where('status', $status);\n     }\n-}}\n+}\n"
+                },
+                {
+                    "date": 1766685011720,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,25 +6,22 @@\n \n class product extends Model\n {\n \n-    // Scope للبحث النصي\n     public function scopeSearchKeyword($query, $keyword)\n     {\n         return $query->where(function ($q) use ($keyword) {\n             $q->where('name', 'like', \"%$keyword%\")\n               ->orWhere('description', 'like', \"%$keyword%\");\n         });\n     }\n \n-    // Scope للسعر\n     public function scopePriceBetween($query, $min, $max)\n     {\n         return $query->when($min, fn($q) => $q->where('price', '>=', $min))\n                      ->when($max, fn($q) => $q->where('price', '<=', $max));\n     }\n \n-    // Scope للحالة\n     public function scopeByStatus($query, $status)\n     {\n         return $query->where('status', $status);\n     }\n"
+                },
+                {
+                    "date": 1766685767690,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n <?php\n \n namespace App\\Models;\n-\n+use \n use Illuminate\\Database\\Eloquent\\Model;\n \n class product extends Model\n {\n"
+                },
+                {
+                    "date": 1766685773798,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n <?php\n \n namespace App\\Models;\n-use \n+use App\\\n use Illuminate\\Database\\Eloquent\\Model;\n \n class product extends Model\n {\n"
+                },
+                {
+                    "date": 1766686989916,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,13 +1,13 @@\n <?php\n \n namespace App\\Models;\n-use App\\\n+use App\\Models\\Product;\n use Illuminate\\Database\\Eloquent\\Model;\n \n class product extends Model\n {\n-\n+use HasFactory;\n     public function scopeSearchKeyword($query, $keyword)\n     {\n         return $query->where(function ($q) use ($keyword) {\n             $q->where('name', 'like', \"%$keyword%\")\n"
+                },
+                {
+                    "date": 1766687031820,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n namespace App\\Models;\n use App\\Models\\Product;\n use Illuminate\\Database\\Eloquent\\Model;\n-\n+use \n class product extends Model\n {\n use HasFactory;\n     public function scopeSearchKeyword($query, $keyword)\n"
+                },
+                {
+                    "date": 1766687038475,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n namespace App\\Models;\n use App\\Models\\Product;\n use Illuminate\\Database\\Eloquent\\Model;\n-use \n+use App\\\n class product extends Model\n {\n use HasFactory;\n     public function scopeSearchKeyword($query, $keyword)\n"
+                },
+                {
+                    "date": 1766687050280,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n namespace App\\Models;\n use App\\Models\\Product;\n use Illuminate\\Database\\Eloquent\\Model;\n-use App\\\n+use \n class product extends Model\n {\n use HasFactory;\n     public function scopeSearchKeyword($query, $keyword)\n"
+                },
+                {
+                    "date": 1766687059116,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,10 @@\n \n namespace App\\Models;\n use App\\Models\\Product;\n use Illuminate\\Database\\Eloquent\\Model;\n-use \n+use Illuminate\\Support\\Facades\\App;\n+use\n class product extends Model\n {\n use HasFactory;\n     public function scopeSearchKeyword($query, $keyword)\n"
+                }
+            ],
+            "date": 1766684992717,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace App\\Models;\n\nuse Illuminate\\Database\\Eloquent\\Model;\n\nclass product extends Model\n{\nclass Product extends Model\n{\n    // Scope للبحث النصي\n    public function scopeSearchKeyword($query, $keyword)\n    {\n        return $query->where(function ($q) use ($keyword) {\n            $q->where('name', 'like', \"%$keyword%\")\n              ->orWhere('description', 'like', \"%$keyword%\");\n        });\n    }\n\n    // Scope للسعر\n    public function scopePriceBetween($query, $min, $max)\n    {\n        return $query->when($min, fn($q) => $q->where('price', '>=', $min))\n                     ->when($max, fn($q) => $q->where('price', '<=', $max));\n    }\n\n    // Scope للحالة\n    public function scopeByStatus($query, $status)\n    {\n        return $query->where('status', $status);\n    }\n}}\n"
+        }
+    ]
+}

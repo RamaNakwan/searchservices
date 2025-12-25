@@ -1,0 +1,34 @@
+{
+    "sourceFile": "database/migrations/2025_12_24_202745_create_products_table.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 4,
+            "patches": [
+                {
+                    "date": 1766609506600,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766609512753,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,12 @@\n     public function up(): void\n     {\n         Schema::create('products', function (Blueprint $table) {\n             $table->id();\n-            \n+            $table->string('name');\n+             $table->text('description')->nullable();\n+    $table->decimal('price', 10, 2);\n+    $table->string('status')->default('active');\n             $table->timestamps();\n         });\n     }\n \n"
+                },
+                {
+                    "date": 1766609526981,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,11 +13,11 @@\n     {\n         Schema::create('products', function (Blueprint $table) {\n             $table->id();\n             $table->string('name');\n-             $table->text('description')->nullable();\n-    $table->decimal('price', 10, 2);\n-    $table->string('status')->default('active');\n+        $table->text('description')->nullable();\n+            $table->decimal('price', 10, 2);\n+            $table->string('status')->default('active');\n             $table->timestamps();\n         });\n     }\n \n"
+                },
+                {
+                    "date": 1766609537008,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n     {\n         Schema::create('products', function (Blueprint $table) {\n             $table->id();\n             $table->string('name');\n-        $table->text('description')->nullable();\n+            $table->text('description')->nullable();\n             $table->decimal('price', 10, 2);\n             $table->string('status')->default('active');\n             $table->timestamps();\n         });\n"
+                },
+                {
+                    "date": 1766609737789,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,8 +17,9 @@\n             $table->text('description')->nullable();\n             $table->decimal('price', 10, 2);\n             $table->string('status')->default('active');\n             $table->timestamps();\n+            $table->index(['name', 'status']);\n         });\n     }\n \n     /**\n"
+                }
+            ],
+            "date": 1766609506600,
+            "name": "Commit-0",
+            "content": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    /**\n     * Run the migrations.\n     */\n    public function up(): void\n    {\n        Schema::create('products', function (Blueprint $table) {\n            $table->id();\n            \n            $table->timestamps();\n        });\n    }\n\n    /**\n     * Reverse the migrations.\n     */\n    public function down(): void\n    {\n        Schema::dropIfExists('products');\n    }\n};\n"
+        }
+    ]
+}

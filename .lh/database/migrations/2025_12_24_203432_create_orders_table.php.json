@@ -1,0 +1,22 @@
+{
+    "sourceFile": "database/migrations/2025_12_24_203432_create_orders_table.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1766609811819,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766609824740,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,12 @@\n     public function up(): void\n     {\n         Schema::create('orders', function (Blueprint $table) {\n             $table->id();\n-            \n+            $table->foreignId('user_id')->constrained();\n+                $table->string('order_number')->unique();\n+            $table->decimal('total_amount', 10, 2);\n+            $table->string('status')->default('pending');\n             $table->timestamps();\n         });\n     }\n \n"
+                }
+            ],
+            "date": 1766609811819,
+            "name": "Commit-0",
+            "content": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    /**\n     * Run the migrations.\n     */\n    public function up(): void\n    {\n        Schema::create('orders', function (Blueprint $table) {\n            $table->id();\n            \n            $table->timestamps();\n        });\n    }\n\n    /**\n     * Reverse the migrations.\n     */\n    public function down(): void\n    {\n        Schema::dropIfExists('orders');\n    }\n};\n"
+        }
+    ]
+}

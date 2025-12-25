@@ -1,0 +1,26 @@
+{
+    "sourceFile": "app/Services/SearchService.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1766607918453,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766683909669,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,8 @@\n      * بناء Query ديناميكي\r\n      */\r\n     public function apply(Builder $query, array $filters)\r\n     {\r\n-        // 1. تطبيق شروط البحث النصي (Search)\r\n         if (isset($filters['search']) && !empty($filters['search'])) {\r\n             $this->applySearch($query, $filters['search'], $filters['search_columns'] ?? []);\r\n         }\r\n \r\n"
+                },
+                {
+                    "date": 1766683915236,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,23 +5,19 @@\n use Illuminate\\Database\\Eloquent\\Builder;\r\n \r\n class SearchService\r\n {\r\n-    /**\r\n-     * بناء Query ديناميكي\r\n-     */\r\n+   \r\n     public function apply(Builder $query, array $filters)\r\n     {\r\n         if (isset($filters['search']) && !empty($filters['search'])) {\r\n             $this->applySearch($query, $filters['search'], $filters['search_columns'] ?? []);\r\n         }\r\n \r\n-        // 2. تطبيق الفلاتر (Filters) مثل الحالة أو التاريخ\r\n         if (isset($filters['filters']) && is_array($filters['filters'])) {\r\n             $this->applyFilters($query, $filters['filters']);\r\n         }\r\n \r\n-        // 3. تطبيق الترتيب (Sorting)\r\n         $this->applySorting($query, $filters['sort_by'] ?? 'created_at', $filters['sort_order'] ?? 'desc');\r\n \r\n         return $query;\r\n     }\r\n"
+                }
+            ],
+            "date": 1766607918453,
+            "name": "Commit-0",
+            "content": "<?php\r\n\r\nnamespace App\\Services;\r\n\r\nuse Illuminate\\Database\\Eloquent\\Builder;\r\n\r\nclass SearchService\r\n{\r\n    /**\r\n     * بناء Query ديناميكي\r\n     */\r\n    public function apply(Builder $query, array $filters)\r\n    {\r\n        // 1. تطبيق شروط البحث النصي (Search)\r\n        if (isset($filters['search']) && !empty($filters['search'])) {\r\n            $this->applySearch($query, $filters['search'], $filters['search_columns'] ?? []);\r\n        }\r\n\r\n        // 2. تطبيق الفلاتر (Filters) مثل الحالة أو التاريخ\r\n        if (isset($filters['filters']) && is_array($filters['filters'])) {\r\n            $this->applyFilters($query, $filters['filters']);\r\n        }\r\n\r\n        // 3. تطبيق الترتيب (Sorting)\r\n        $this->applySorting($query, $filters['sort_by'] ?? 'created_at', $filters['sort_order'] ?? 'desc');\r\n\r\n        return $query;\r\n    }\r\n\r\n    protected function applySearch(Builder $query, $term, array $columns)\r\n    {\r\n        $query->where(function ($q) use ($term, $columns) {\r\n            foreach ($columns as $column) {\r\n                $q->orWhere($column, 'LIKE', \"%{$term}%\");\r\n            }\r\n        });\r\n    }\r\n\r\n    protected function applyFilters(Builder $query, array $filters)\r\n    {\r\n        foreach ($filters as $column => $value) {\r\n            if ($value !== null && $value !== '') {\r\n                $query->where($column, $value);\r\n            }\r\n        }\r\n    }\r\n\r\n    protected function applySorting(Builder $query, $column, $order)\r\n    {\r\n        $query->orderBy($column, $order);\r\n    }\r\n}"
+        }
+    ]
+}
